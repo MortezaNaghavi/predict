@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Alchemist's Gauntlet - Mystical Dark Theme */
+    --background: 240 10% 5%;
+    --foreground: 40 90% 92%;
+
+    --card: 240 8% 8%;
+    --card-foreground: 40 90% 92%;
+    --card-glow: 240 8% 12%;
+
+    --popover: 240 8% 8%;
+    --popover-foreground: 40 90% 92%;
+
+    /* Gold primary for mystical alchemy theme */
+    --primary: 45 90% 58%;
+    --primary-foreground: 240 10% 5%;
+    --primary-glow: 45 100% 65%;
+
+    /* Purple secondary for magic effects */
+    --secondary: 270 60% 55%;
+    --secondary-foreground: 40 90% 92%;
+    --secondary-glow: 270 70% 65%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 40 30% 65%;
+
+    --accent: 270 60% 55%;
+    --accent-foreground: 40 90% 92%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 40 90% 92%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 40 90% 92%;
+
+    --border: 240 8% 20%;
+    --input: 240 8% 15%;
+    --ring: 45 90% 58%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(45 90% 58%), hsl(45 100% 68%));
+    --gradient-secondary: linear-gradient(135deg, hsl(270 60% 55%), hsl(280 70% 65%));
+    --gradient-dark: linear-gradient(180deg, hsl(240 10% 5%), hsl(240 10% 8%));
+    --gradient-card: linear-gradient(135deg, hsl(240 8% 8%), hsl(240 8% 12%));
+    
+    /* Shadows and Glows */
+    --shadow-glow-primary: 0 0 30px hsl(45 90% 58% / 0.3);
+    --shadow-glow-secondary: 0 0 30px hsl(270 60% 55% / 0.3);
+    --shadow-card: 0 8px 32px hsl(240 10% 3% / 0.6);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(180deg, hsl(240 10% 5%), hsl(240 10% 8%));
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-gradient-to-r from-secondary to-secondary-glow bg-clip-text text-transparent;
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow-primary);
+  }
+
+  .glow-secondary {
+    box-shadow: var(--shadow-glow-secondary);
+  }
+
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(45 90% 58% / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(45 90% 58% / 0.4);
+    }
+  }
+}
